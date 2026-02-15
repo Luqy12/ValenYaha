@@ -36,56 +36,59 @@ function updateMessagePageContent() {
     const msg = t('messagePage');
     if (!msg || typeof msg !== 'object') return;
 
-    // Update header
-    const title = document.getElementById('message-title');
-    const dateStamp = document.getElementById('date-stamp');
-    if (title) title.textContent = msg.title || title.textContent;
-    if (dateStamp) dateStamp.textContent = msg.dateStamp || dateStamp.textContent;
+    // Batch DOM updates for better performance
+    requestAnimationFrame(() => {
+        // Update header
+        const title = document.getElementById('message-title');
+        const dateStamp = document.getElementById('date-stamp');
+        if (title) title.textContent = msg.title || title.textContent;
+        if (dateStamp) dateStamp.textContent = msg.dateStamp || dateStamp.textContent;
 
-    // Update main content
-    const paragraphs = document.querySelectorAll('.letter-content > p');
-    if (paragraphs[0]) paragraphs[0].textContent = msg.opening;
-    if (paragraphs[1]) paragraphs[1].textContent = msg.paragraph1;
-    if (paragraphs[2]) paragraphs[2].textContent = msg.paragraph2;
-    if (paragraphs[3]) paragraphs[3].textContent = msg.paragraph3;
-    if (paragraphs[4]) paragraphs[4].textContent = msg.paragraph4;
-    if (paragraphs[5]) paragraphs[5].textContent = msg.paragraph5;
+        // Update main content
+        const paragraphs = document.querySelectorAll('.letter-content > p');
+        if (paragraphs[0]) paragraphs[0].textContent = msg.opening;
+        if (paragraphs[1]) paragraphs[1].textContent = msg.paragraph1;
+        if (paragraphs[2]) paragraphs[2].textContent = msg.paragraph2;
+        if (paragraphs[3]) paragraphs[3].textContent = msg.paragraph3;
+        if (paragraphs[4]) paragraphs[4].textContent = msg.paragraph4;
+        if (paragraphs[5]) paragraphs[5].textContent = msg.paragraph5;
 
-    // Update highlight text
-    const highlightText = document.querySelector('.highlight-text');
-    if (highlightText) highlightText.textContent = msg.highlightText;
+        // Update highlight text
+        const highlightText = document.querySelector('.highlight-text');
+        if (highlightText) highlightText.textContent = msg.highlightText;
 
-    // Update wishes title
-    const wishesTitle = document.querySelector('.wishes-title');
-    if (wishesTitle) wishesTitle.textContent = msg.wishesTitle;
+        // Update wishes title
+        const wishesTitle = document.querySelector('.wishes-title');
+        if (wishesTitle) wishesTitle.textContent = msg.wishesTitle;
 
-    // Update wishes content
-    const wishItems = document.querySelectorAll('.wish-item');
-    if (msg.wishes && wishItems.length >= msg.wishes.length) {
-        msg.wishes.forEach((wish, index) => {
-            if (wishItems[index]) {
-                const title = wishItems[index].querySelector('.wish-text strong');
-                const text = wishItems[index].querySelector('.wish-text p');
-                if (title) title.textContent = wish.title;
-                if (text) text.textContent = wish.text;
-            }
-        });
-    }
+        // Update wishes content
+        const wishItems = document.querySelectorAll('.wish-item');
+        if (msg.wishes && wishItems.length >= msg.wishes.length) {
+            msg.wishes.forEach((wish, index) => {
+                if (wishItems[index]) {
+                    const title = wishItems[index].querySelector('.wish-text strong');
+                    const text = wishItems[index].querySelector('.wish-text p');
+                    if (title) title.textContent = wish.title;
+                    if (text) text.textContent = wish.text;
+                }
+            });
+        }
 
-    // Update closing section
-    const closingParagraphs = document.querySelectorAll('.closing-section > p');
-    if (closingParagraphs[0]) closingParagraphs[0].textContent = msg.closingParagraph1;
-    if (closingParagraphs[1]) closingParagraphs[1].textContent = msg.finalMessage;
-    if (closingParagraphs[2]) closingParagraphs[2].textContent = msg.signatureText;
-    if (closingParagraphs[3]) closingParagraphs[3].textContent = msg.signature;
+        // Update closing section
+        const closingParagraphs = document.querySelectorAll('.closing-section > p');
+        if (closingParagraphs[0]) closingParagraphs[0].textContent = msg.closingParagraph1;
+        if (closingParagraphs[1]) closingParagraphs[1].textContent = msg.finalMessage;
+        if (closingParagraphs[2]) closingParagraphs[2].textContent = msg.signatureText;
+        if (closingParagraphs[3]) closingParagraphs[3].textContent = msg.signature;
 
-    // Update back button
-    const backButton = document.querySelector('.back-button');
-    if (backButton) backButton.textContent = msg.backButton;
+        // Update back button
+        const backButton = document.querySelector('.back-button');
+        if (backButton) backButton.textContent = msg.backButton;
 
-    // Update message button
-    const messageButton = document.querySelector('.message-button');
-    if (messageButton) messageButton.textContent = t('messageButton') || messageButton.textContent;
+        // Update message button
+        const messageButton = document.querySelector('.message-button');
+        if (messageButton) messageButton.textContent = t('messageButton') || messageButton.textContent;
+    });
 }
 
 // Initialize on page load

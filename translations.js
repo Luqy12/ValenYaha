@@ -190,55 +190,63 @@ function switchLanguage(lang) {
 
 // Update all page text based on current language
 function updatePageLanguage() {
-    // Update document title
-    const titleElement = document.querySelector('title');
-    if (titleElement && window.location.pathname.includes('yes.html')) {
-        titleElement.textContent = t('yesPageMeta');
-    } else if (titleElement) {
-        titleElement.textContent = t('pageTitle');
-    }
-
-    // Update main heading
-    const mainHeading = document.querySelector('h1');
-    if (mainHeading) {
-        if (window.location.pathname.includes('yes.html')) {
-            mainHeading.textContent = t('yesPageTitle');
-        } else {
-            mainHeading.textContent = t('title');
+    // Batch all DOM updates for better performance
+    requestAnimationFrame(() => {
+        // Update document title
+        const titleElement = document.querySelector('title');
+        if (titleElement && window.location.pathname.includes('yes.html')) {
+            titleElement.textContent = t('yesPageMeta');
+        } else if (titleElement) {
+            titleElement.textContent = t('pageTitle');
         }
-    }
 
-    // Update yes page message
-    const yesMessage = document.querySelector('.yes-message');
-    if (yesMessage) {
-        yesMessage.textContent = t('yesPageMessage');
-    }
-
-    // Update message button
-    const messageButton = document.querySelector('.message-button');
-    if (messageButton) {
-        messageButton.textContent = t('messageButton');
-    }
-
-    // Update buttons if on main page
-    const yesBtn = document.getElementById('yes-btn');
-    const noBtn = document.getElementById('no-btn');
-
-    if (yesBtn && noBtn && !window.location.pathname.includes('yes.html')) {
-        yesBtn.textContent = t('yesButton');
-        noBtn.textContent = t('noButton');
-        // Reset noClickCount when language changes
-        if (typeof noClickCount !== 'undefined') {
-            noClickCount = 0;
+        // Update main heading
+        const mainHeading = document.querySelector('h1');
+        if (mainHeading) {
+            if (window.location.pathname.includes('yes.html')) {
+                mainHeading.textContent = t('yesPageTitle');
+            } else {
+                mainHeading.textContent = t('title');
+            }
         }
-    }
 
-    // Update language switcher buttons active state
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-        if (btn.dataset.lang === currentLang) {
-            btn.classList.add('active');
-        } else {
-            btn.classList.remove('active');
+        // Update yes page message
+        const yesMessage = document.querySelector('.yes-message');
+        if (yesMessage) {
+            yesMessage.textContent = t('yesPageMessage');
+        }
+
+        // Update message button
+        const messageButton = document.querySelector('.message-button');
+        if (messageButton) {
+            messageButton.textContent = t('messageButton');
+        }
+
+        // Update buttons if on main page
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+
+        if (yesBtn && noBtn && !window.location.pathname.includes('yes.html')) {
+            yesBtn.textContent = t('yesButton');
+            noBtn.textContent = t('noButton');
+            // Reset noClickCount when language changes
+            if (typeof noClickCount !== 'undefined') {
+                noClickCount = 0;
+            }
+        }
+
+        // Update language switcher buttons active state
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if (btn.dataset.lang === currentLang) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        // Call message page update if on message page
+        if (window.location.pathname.includes('message.html') && typeof updateMessagePageContent === 'function') {
+            updateMessagePageContent();
         }
     });
 }
