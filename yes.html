@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yay! 🎉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="hearts-bg"></div>
+
+    <!-- Cute Chiikawa character decorations -->
+    <div class="character-decor left-top celebrating">🐰</div>
+    <div class="character-decor right-top celebrating">🐱</div>
+    <div class="character-decor left-bottom celebrating">🌸</div>
+    <div class="character-decor right-bottom celebrating">🎀</div>
+
+    <div class="container yes-container">
+        <h1 class="yes-title">Knew you would say yes! 🎉</h1>
+
+        <div class="gif-container">
+            <img id="cat-gif" src="https://media.tenor.com/eNHbizSfVb0AAAAj/lovemode-cute.gif" alt="celebrating">
+        </div>
+
+        <p class="yes-message">You just made me the happiest person! 💕</p>
+
+        <button class="message-button" onclick="window.location.href='message.html'">
+            💌 Baca Pesan Spesial untuk Salsa
+        </button>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="music/beabadoobee - Glue Song (Lyrics).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="language-switcher">
+        <button class="lang-btn" data-lang="id" onclick="switchLanguage('id')">🇮🇩 ID</button>
+        <button class="lang-btn" data-lang="en" onclick="switchLanguage('en')">🇬🇧 EN</button>
+    </div>
+
+    <button id="music-toggle" onclick="toggleMusic()" title="Toggle music">🔊</button>
+
+    <script src="translations.js"></script>
+    <script src="yes-script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,438 @@
+/* Message page specific styles */
+
+/* Scrolling character companion */
+.scroll-character {
+    position: fixed;
+    right: 20px;
+    top: 100px;
+    width: 80px;
+    height: 80px;
+    z-index: 100;
+    pointer-events: none;
+    transition: top 0.3s ease-out;
+    animation: floatSide 3s ease-in-out infinite;
+}
+
+.scroll-character img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+@keyframes floatSide {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+/* Hide scrolling character on mobile */
+@media (max-width: 768px) {
+    .scroll-character {
+        display: none;
+    }
+}
+
+.message-container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.letter-paper {
+    background: linear-gradient(to bottom,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 250, 252, 0.98) 50%,
+            rgba(255, 255, 255, 0.95) 100%);
+    border-radius: 20px;
+    padding: 50px;
+    box-shadow:
+        0 10px 40px rgba(214, 51, 132, 0.15),
+        0 0 0 1px rgba(255, 182, 193, 0.3);
+    animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Letter header */
+.letter-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 2px dashed rgba(214, 51, 132, 0.2);
+}
+
+.header-gif {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+.letter-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #d63384;
+    margin: 15px 0;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(214, 51, 132, 0.1);
+}
+
+.date-stamp {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    color: #ff8fa3;
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* Letter content */
+.letter-content {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: #333;
+}
+
+.letter-content p {
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.opening {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #d63384;
+    margin-bottom: 25px !important;
+}
+
+.highlight-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: #d63384;
+    text-align: center !important;
+    font-weight: 700;
+    margin: 35px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.2), rgba(255, 143, 163, 0.2));
+    border-radius: 15px;
+    border-left: 4px solid #ff8fa3;
+}
+
+/* Character divider */
+.character-divider {
+    text-align: center;
+    margin: 35px 0;
+}
+
+.emoji-divider {
+    font-size: 1.8rem;
+    display: inline-block;
+    animation: floatDivider 3s ease-in-out infinite;
+}
+
+@keyframes floatDivider {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Wishes section */
+.wishes-section {
+    margin-top: 50px;
+    padding: 30px;
+    background: linear-gradient(135deg,
+            rgba(255, 182, 193, 0.1) 0%,
+            rgba(255, 143, 163, 0.15) 50%,
+            rgba(255, 182, 193, 0.1) 100%);
+    border-radius: 20px;
+    border: 2px solid rgba(255, 143, 163, 0.2);
+}
+
+.wishes-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #d63384;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.wish-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    animation: fadeInWish 0.6s ease backwards;
+}
+
+.wish-item:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.wish-item:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.wish-item:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.wish-item:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.wish-item:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+.wish-item:nth-child(7) {
+    animation-delay: 0.6s;
+}
+
+.wish-item:nth-child(8) {
+    animation-delay: 0.7s;
+}
+
+.wish-item:nth-child(9) {
+    animation-delay: 0.8s;
+}
+
+@keyframes fadeInWish {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.wish-item:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(214, 51, 132, 0.15);
+}
+
+.wish-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+    animation: rotateWish 4s ease-in-out infinite;
+}
+
+@keyframes rotateWish {
+
+    0%,
+    100% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+.wish-text strong {
+    display: block;
+    color: #d63384;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.wish-text p {
+    margin: 0;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* Closing section */
+.closing-section {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 2px dashed rgba(214, 51, 132, 0.2);
+}
+
+.final-message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #d63384;
+    text-align: center !important;
+    font-weight: 700;
+    margin: 30px 0;
+}
+
+.signature-text {
+    font-style: italic;
+    color: #666;
+    text-align: right !important;
+    margin-bottom: 5px !important;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #d63384;
+    text-align: right !important;
+    font-weight: 700;
+}
+
+/* Character footer */
+.character-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px dashed rgba(214, 51, 132, 0.2);
+}
+
+.footer-char {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+    animation: bobFloat 3s ease-in-out infinite;
+}
+
+.footer-char.main {
+    width: 100px;
+    height: 100px;
+    animation-delay: 0.3s;
+}
+
+.footer-char:first-child {
+    animation-delay: 0s;
+}
+
+.footer-char:last-child {
+    animation-delay: 0.6s;
+}
+
+@keyframes bobFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Back button */
+.back-button {
+    display: block;
+    margin: 30px auto;
+    background: linear-gradient(135deg, #ff8fa3, #ffb3c1);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    padding: 15px 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(255, 143, 163, 0.4);
+}
+
+.back-button:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 10px 28px rgba(255, 143, 163, 0.5);
+}
+
+.back-button:active {
+    transform: scale(0.98);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .letter-paper {
+        padding: 30px 20px;
+    }
+
+    .letter-title {
+        font-size: 2rem;
+    }
+
+    .letter-content {
+        font-size: 1rem;
+    }
+
+    .wishes-section {
+        padding: 20px 15px;
+    }
+
+    .wish-item {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .wish-icon {
+        font-size: 2rem;
+    }
+
+    .character-footer {
+        gap: 10px;
+    }
+
+    .footer-char {
+        width: 60px;
+        height: 60px;
+    }
+
+    .footer-char.main {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* Print styles */
+@media print {
+
+    .back-button,
+    .language-switcher,
+    #music-toggle,
+    .character-decor {
+        display: none;
+    }
+
+    .letter-paper {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
